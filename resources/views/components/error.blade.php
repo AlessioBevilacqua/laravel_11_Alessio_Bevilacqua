@@ -9,3 +9,8 @@
     </div>
 </div>
 @endif
+@if (session('errorMessage'))
+    <div class="alert alert-danger">
+        {{ session('errorMessage') }}
+    </div>
+@endif

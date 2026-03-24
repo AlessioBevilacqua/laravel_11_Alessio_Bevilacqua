@@ -1,7 +1,10 @@
 <x-layout>
 
-    <x-success />
-     
+    <div class="my-5">
+        <x-success />
+        <x-error />
+    </div>
+
     <div class="container mt-5 text-center vh-100">
         <div class="row align-items-center h-100">
             <div class="col">

@@ -16,3 +16,5 @@ Route::get('/products/detail/{product}', [ProductsController::class, 'productDet
 Route::get('/products/edit/{product}', [ProductsController::class, 'edit'])->name('edit');
 Route::put('/products/update/{product}', [ProductsController::class, 'update'])->name('update');
 Route::delete('/products/delete/{product}', [ProductsController::class, 'destroy'])->name('delete');
+
+Route::get('/user/profile', [PublicController::class, 'profile'])->name('profile')->middleware('auth');

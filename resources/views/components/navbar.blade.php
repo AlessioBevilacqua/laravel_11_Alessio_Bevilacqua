@@ -19,6 +19,9 @@
         </li>
         @auth 
         <li class="nav-item">
+          <a class="nav-link" href="{{ route('profile') }}">Profilo</a>
+        </li>
+        <li class="nav-item">
           <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit" class="nav-link">Logout</button>
