@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,5 +34,9 @@ class Product extends Model
         $path = Str::startsWith($this->img, 'public/') ? Str::after($this->img, 'public/') : $this->img;
 
         return Storage::url($path);
+    }
+
+    public function tags(){
+        return $this->belongsToMany(Tag::class);
     }
 }

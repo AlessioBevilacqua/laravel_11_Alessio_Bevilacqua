@@ -26,6 +26,13 @@
                     <label for="img" class="form-label">Image</label>
                     <input type="file" name="img" class="form-control" id="img">
                 </div>
+                <div class="mb-3">
+                    @foreach ($tags as $tag)
+                        <input type="checkbox" id="{{'tagCheck' . $tag->id}}" name="tags[]" value="{{$tag->id}}">
+                        <label for="{{'tagCheck' . $tag->id}}">{{$tag->name}}</label>
+                    @endforeach
+                </div>
+
                 <button type="submit" class="btn btn-primary">Submit</button>
             </form>
         </div>

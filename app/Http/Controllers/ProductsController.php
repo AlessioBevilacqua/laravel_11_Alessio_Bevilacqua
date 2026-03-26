@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ProductRequest;
-use Illuminate\Http\Request;
-use App\Models\Product;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ProductRequest;
+use App\Models\Product;
+use App\Models\Tag;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductsController extends Controller
 {
@@ -15,7 +16,8 @@ class ProductsController extends Controller
     }
 
     public function form() {
-        return view('products.form');
+        $tags = Tag::all();
+        return view('products.form', compact('tags'));
     }
 
     public function submitForm(ProductRequest $request) {
@@ -26,7 +28,9 @@ class ProductsController extends Controller
             'price' => $request-> price,
             'img' => $request-> file('img')->store('images', 'public'),
             'user_id' => Auth::user()->id
-            ]);
+        ]);
+
+        $product->tags()->attach($request->tags);
             
         return redirect()->route('index')->with('success', 'Product created successfully!');
     }
@@ -41,8 +45,10 @@ class ProductsController extends Controller
     }
 
     public function edit( Product $product) {
+        $tags = Tag::all();
+
         if($product->user_id == Auth::id()){
-            return view('products.edit', compact ('product'));
+            return view('products.edit', compact ('product','tags'));
         }else{
             return redirect()->route('welcome')->with('errorMessage', 'Accesso non consentito a questa pagina');
         }
@@ -61,6 +67,9 @@ class ProductsController extends Controller
                 ]);
             }
 
+            $product->tags()->sync($request->tags);
+
+
 
             return redirect()->route('index')->with('success', 'Product updated successfully!');
         }else{
@@ -69,6 +78,8 @@ class ProductsController extends Controller
     }
 
     public function destroy(Product $product) {
+        $product->tags()->detach();
+
         if($product->user_id == Auth::id()){
             $product->delete();
             return redirect()->route('index')->with('success', 'Product deleted successfully!');
